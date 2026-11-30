@@ -15,5 +15,6 @@ namespace Bota_Daniel_Lab2.Data
         }
 
         public DbSet<Bota_Daniel_Lab2.Models.Book> Book { get; set; } = default!;
+        public DbSet<Bota_Daniel_Lab2.Models.Publisher> Publisher { get; set; } = default!;
     }
 }
