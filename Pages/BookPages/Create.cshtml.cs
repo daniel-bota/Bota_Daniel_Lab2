@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Bota_Daniel_Lab2.Data;
 using Bota_Daniel_Lab2.Models;
 
-namespace Bota_Daniel_Lab2.Pages_BookPages
+namespace Bota_Daniel_Lab2.Pages.BookPages
 {
     public class CreateModel : PageModel
     {
