@@ -36,6 +36,7 @@ namespace Bota_Daniel_Lab2.Pages.BookPages
                 return NotFound();
             }
             Book = book;
+            ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
             return Page();
         }
 
@@ -45,6 +46,7 @@ namespace Bota_Daniel_Lab2.Pages.BookPages
         {
             if (!ModelState.IsValid)
             {
+                ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
                 return Page();
             }
 
