@@ -24,6 +24,7 @@ namespace Bota_Daniel_Lab2.Pages.BookPages
         public async Task OnGetAsync()
         {
             Book = await _context.Book
+                .Include(b => b.Author)
                 .Include(b => b.Publisher)
                 .ToListAsync();
         }
