@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Bota_Daniel_Lab2.Data;
+using Bota_Daniel_Lab2.Models;
+
+namespace Bota_Daniel_Lab2.Pages_AuthorPages
+{
+    public class DetailsModel : PageModel
+    {
+        private readonly Bota_Daniel_Lab2.Data.Bota_Daniel_Lab2Context _context;
+
+        public DetailsModel(Bota_Daniel_Lab2.Data.Bota_Daniel_Lab2Context context)
+        {
+            _context = context;
+        }
+
+        public Author Author { get; set; } = default!;
+
+        public async Task<IActionResult> OnGetAsync(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var author = await _context.Author.FirstOrDefaultAsync(m => m.ID == id);
+
+            if (author is not null)
+            {
+                Author = author;
+
+                return Page();
+            }
+
+            return NotFound();
+        }
+    }
+}
