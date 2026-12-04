@@ -14,10 +14,14 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Book[0].Title)
+                <a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort">
+                    @Html.DisplayNameFor(model => model.Book[0].Title)
+                </a>
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Book[0].Author)
+                <a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort">
+                    @Html.DisplayNameFor(model => model.Book[0].Author)
+                </a>
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Price)
@@ -48,7 +52,7 @@
                 @Html.DisplayFor(modelItem => item.Title)
             </td>
             <td>
-                @(item.Author != null ? $"{item.Author.FirstName} {item.Author.LastName}" : "")
+                @item.Author?.FullName
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Price)
